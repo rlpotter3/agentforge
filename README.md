@@ -1,11 +1,18 @@
 # agentforge
 
-**Status: Day 2 of 30**
+**Status: Day 3 of 30**
 
-agentforge is an open-source platform for building, running and managing AI agents.
-It aims to provide the foundations that agent-based applications need,
-including orchestration, tool integration and observability, as clean, well-tested,
-well-documented building blocks.
+agentforge is an open-source agent factory. Its agents take an application from idea to release:
+
+| Agent | Job | State |
+|---|---|---|
+| planner | Product brief, design and task list | First draft |
+| builder | One task, as a pull request with tests | Planned |
+| tester | Review a change against the requirements | Planned |
+| deployer | Run and diagnose the release pipeline | Planned |
+
+The agents ship as a [Claude Code plugin](plugins/agentforge/README.md). The first application
+built with them is Mainstreet-Digital.
 
 ## Project principles
 
@@ -15,9 +22,9 @@ well-documented building blocks.
 
 ## Roadmap
 
-The project is being built in public over 30 days. The first milestones will
-set the tech stack, project structure and core agent abstractions. Each decision
-will be captured as an ADR.
+The project is being built in public over 30 days, targeting the first application's Google Play
+release by mid-January 2027. The agents are built alongside the application, as it needs them.
+Decisions are recorded as ADRs.
 
 ## Getting started
 

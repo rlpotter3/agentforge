@@ -4,15 +4,20 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-**agentforge** is an open-source AI agent platform, licensed under Apache 2.0.
+**agentforge** is an open-source agent factory, licensed under Apache 2.0: planner, builder, tester
+and deployer agents that take an application from idea to release, shipped as a Claude Code plugin
+in `plugins/agentforge/` (ADR-0008). The first application is Mainstreet-Digital, in its own
+repository.
 It is in its early days. Check `docs/adr/` for decisions already made before you propose new ones.
 
 ## Tech stack and commands
 
 - **Language:** Python 3.12 or 3.13, developed on 3.13, with type hints on all function signatures
   (ADR-0003, ADR-0007).
-- **Model access:** Claude through the Anthropic API, behind a provider interface that agent code
-  depends on. Tests use a fake provider and make no network calls (ADR-0002).
+- **Agents:** Markdown definitions in `plugins/agentforge/agents/`, run by Claude Code. We don't
+  write our own agent loop or provider interface (ADR-0008).
+- **Model access:** applications call Claude through the Anthropic API. Tests make no network
+  calls and need no credentials (ADR-0002).
 - **Tooling:** uv, pytest, Ruff, Pyright in strict mode and GitHub Actions (ADR-0004).
 - **Layout:** the package is in `src/agentforge/`, and `tests/` mirrors its structure.
 

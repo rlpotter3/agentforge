@@ -1,0 +1,12 @@
+{
+  "name": "agentforge",
+  "description": "Agents for planning, building, testing and deploying applications.",
+  "owner": { "name": "rlpotter3" },
+  "plugins": [
+    {
+      "name": "agentforge",
+      "source": "./plugins/agentforge",
+      "description": "SDLC agents, starting with the planner (requirements and design)."
+    }
+  ]
+}

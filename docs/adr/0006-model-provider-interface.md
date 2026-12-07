@@ -1,6 +1,6 @@
 # ADR-0006: Model provider interface
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0008](0008-build-sdlc-agents-as-a-claude-code-plugin.md)
 - **Date:** 2026-11-27
 
 ## Context
