@@ -3,7 +3,7 @@
 import tomllib
 from pathlib import Path
 
-import factorywright
+import agentforge
 
 PYPROJECT = Path(__file__).parent.parent / "pyproject.toml"
 
@@ -13,4 +13,4 @@ PYPROJECT = Path(__file__).parent.parent / "pyproject.toml"
 def test_version_matches_pyproject() -> None:
     project = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"]
 
-    assert factorywright.__version__ == project["version"]
+    assert agentforge.__version__ == project["version"]

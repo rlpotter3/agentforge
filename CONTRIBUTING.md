@@ -1,6 +1,6 @@
-# Contributing to factorywright
+# Contributing to agentforge
 
-Contributions are welcome. factorywright is in its early days, so please open an issue to discuss a
+Contributions are welcome. agentforge is in its early days, so please open an issue to discuss a
 large change before you write it.
 
 To report a security problem, follow the [security policy](SECURITY.md) instead of opening a public
@@ -36,7 +36,7 @@ request is merged.
 ### Tests
 
 Every new feature or bug fix includes automated tests in the same pull request. Tests live in
-`tests/`, mirroring the structure of `src/factorywright/`. They must not call external services or
+`tests/`, mirroring the structure of `src/agentforge/`. They must not call external services or
 need credentials.
 
 ### Code
@@ -69,6 +69,6 @@ Don't rewrite an accepted ADR. To change a decision, write a new ADR and mark th
 
 ## Licence of contributions
 
-factorywright is licensed under the [Apache License 2.0](LICENSE). As section 5 of the licence
+agentforge is licensed under the [Apache License 2.0](LICENSE). As section 5 of the licence
 describes, contributions you submit for inclusion are under the same terms, unless you explicitly
 state otherwise.

@@ -1,6 +1,6 @@
 # ADR-0010: Rename the project to factorywright
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0011](0011-keep-the-name-agentforge.md)
 - **Date:** 2026-12-08
 
 ## Context

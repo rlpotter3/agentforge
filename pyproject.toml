@@ -1,7 +1,7 @@
 # The single manifest for the project: metadata, dependencies and tool settings (ADR-0004).
 
 [project]
-name = "factorywright"
+name = "agentforge"
 version = "0.1.0"
 description = "An open-source platform for building, running and managing AI agents."
 readme = "README.md"

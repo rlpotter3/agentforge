@@ -1,13 +1,11 @@
-# factorywright
+# agentforge
 
 **Status: Day 3 of 30**
 
-factorywright is an open-source agent forge: a place to create, test and govern agents. Agents that
+agentforge is an open-source agent forge: a place to create, test and govern agents. Agents that
 work together are grouped into factories. The first, the
 [application factory](plugins/application-factory/README.md), takes an application from idea to
-release.
-It was formerly called agentforge
-([ADR-0010](docs/adr/0010-rename-the-project-to-factorywright.md)).
+release:
 
 | Agent | Job | State |
 |---|---|---|
