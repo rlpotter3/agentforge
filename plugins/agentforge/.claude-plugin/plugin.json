@@ -1,7 +1,0 @@
-{
-  "name": "agentforge",
-  "version": "0.1.0",
-  "description": "SDLC agents, starting with the planner (requirements and design).",
-  "author": { "name": "rlpotter3" },
-  "license": "Apache-2.0"
-}

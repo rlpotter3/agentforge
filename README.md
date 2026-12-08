@@ -2,7 +2,10 @@
 
 **Status: Day 3 of 30**
 
-agentforge is an open-source agent factory. Its agents take an application from idea to release:
+agentforge is an open-source agent forge: a place to create, test and govern agents. Agents that
+work together are grouped into factories. The first, the
+[application factory](plugins/application-factory/README.md), takes an application from idea to
+release:
 
 | Agent | Job | State |
 |---|---|---|
@@ -11,8 +14,8 @@ agentforge is an open-source agent factory. Its agents take an application from 
 | tester | Review a change against the requirements | Planned |
 | deployer | Run and diagnose the release pipeline | Planned |
 
-The agents ship as a [Claude Code plugin](plugins/agentforge/README.md). The first application
-built with them is Mainstreet-Digital.
+Each factory ships as a Claude Code plugin. The first application built with this one is
+Mainstreet-Digital.
 
 ## Project principles
 

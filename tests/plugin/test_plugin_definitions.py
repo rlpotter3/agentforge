@@ -1,7 +1,7 @@
-"""Checks that the Claude Code plugin is well formed (ADR-0008).
+"""Checks that every factory plugin is well formed (ADR-0008, ADR-0009).
 
 These tests read files only. They catch a broken manifest or agent header before someone installs
-the plugin. They cannot tell whether an agent behaves well; that needs a trial run.
+a factory. They cannot tell whether an agent behaves well; that needs a trial run.
 """
 
 import json
@@ -12,8 +12,9 @@ import pytest
 
 # parents[2] walks up from this file: tests/plugin/ -> tests/ -> the repository root.
 ROOT = Path(__file__).parents[2]
-PLUGIN = ROOT / "plugins" / "agentforge"
-AGENT_FILES = sorted((PLUGIN / "agents").glob("*.md"))
+FACTORIES = sorted(path for path in (ROOT / "plugins").iterdir() if path.is_dir())
+APPLICATION_FACTORY = ROOT / "plugins" / "application-factory"
+AGENT_FILES = sorted((ROOT / "plugins").glob("*/agents/*.md"))
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -39,18 +40,21 @@ def tools_of(path: Path) -> set[str]:
     return {tool.strip() for tool in read_frontmatter(path)["tools"].split(",")}
 
 
-def test_marketplace_points_at_the_plugin() -> None:
+def test_catalog_lists_every_factory() -> None:
     marketplace = read_json(ROOT / ".claude-plugin" / "marketplace.json")
-    manifest = read_json(PLUGIN / ".claude-plugin" / "plugin.json")
+    listed = {entry["name"]: (ROOT / entry["source"]).resolve() for entry in marketplace["plugins"]}
 
-    [entry] = marketplace["plugins"]  # unpacking fails unless there is exactly one entry
-
-    assert entry["name"] == manifest["name"]
-    assert (ROOT / entry["source"]).resolve() == PLUGIN.resolve()
+    # Comparing the two dictionaries catches a missing entry, a stale one and a wrong path.
+    assert listed == {path.name: path.resolve() for path in FACTORIES}
 
 
-def test_there_is_at_least_the_planner() -> None:
-    assert "planner" in {path.stem for path in AGENT_FILES}
+@pytest.mark.parametrize("factory", FACTORIES, ids=lambda path: path.name)
+def test_factory_is_named_after_its_folder(factory: Path) -> None:
+    assert read_json(factory / ".claude-plugin" / "plugin.json")["name"] == factory.name
+
+
+def test_application_factory_has_at_least_the_planner() -> None:
+    assert (APPLICATION_FACTORY / "agents" / "planner.md").is_file()
 
 
 # "parametrize" runs the test once per agent file, so a failure names the file at fault.
@@ -65,7 +69,7 @@ def test_agent_header_is_complete(path: Path) -> None:
 
 
 def test_planner_can_interview_but_cannot_run_commands() -> None:
-    tools = tools_of(PLUGIN / "agents" / "planner.md")
+    tools = tools_of(APPLICATION_FACTORY / "agents" / "planner.md")
 
     assert "AskUserQuestion" in tools
     assert tools.isdisjoint({"Bash", "PowerShell"})

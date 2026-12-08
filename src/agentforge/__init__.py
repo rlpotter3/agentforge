@@ -1,4 +1,4 @@
-"""agentforge: an open-source platform for building, running and managing AI agents."""
+"""agentforge: an open-source forge for creating, testing and governing agents."""
 
 # A folder with an __init__.py file is a Python "package". This file runs on first import.
 from importlib.metadata import version

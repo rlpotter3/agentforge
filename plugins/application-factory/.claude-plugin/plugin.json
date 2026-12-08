@@ -1,0 +1,7 @@
+{
+  "name": "application-factory",
+  "version": "0.1.0",
+  "description": "Agents that take an application from idea to release, starting with the planner.",
+  "author": { "name": "rlpotter3" },
+  "license": "Apache-2.0"
+}

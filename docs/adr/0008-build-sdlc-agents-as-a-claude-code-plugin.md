@@ -1,6 +1,6 @@
 # ADR-0008: Build agentforge as SDLC agents in a Claude Code plugin
 
-- **Status:** Accepted
+- **Status:** Accepted. Plugin name and folder (decisions 2 and 7) changed by [ADR-0009](0009-separate-the-forge-from-its-factories.md)
 - **Date:** 2026-12-07
 
 ## Context
