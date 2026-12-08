@@ -1,6 +1,6 @@
 # ADR-0002: Access Claude through the Anthropic API, behind a provider interface
 
-- **Status:** Accepted
+- **Status:** Accepted. Provider interface and fake provider (decisions 2, 3 and 5) superseded by [ADR-0008](0008-build-sdlc-agents-as-a-claude-code-plugin.md)
 - **Date:** 2026-11-27
 
 ## Context

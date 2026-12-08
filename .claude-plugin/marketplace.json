@@ -1,0 +1,12 @@
+{
+  "name": "agentforge",
+  "description": "A catalog of agent factories.",
+  "owner": { "name": "rlpotter3" },
+  "plugins": [
+    {
+      "name": "application-factory",
+      "source": "./plugins/application-factory",
+      "description": "Agents that take an application from idea to release, starting with the planner."
+    }
+  ]
+}
