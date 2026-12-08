@@ -1,5 +1,5 @@
 {
-  "name": "agentforge",
+  "name": "factorywright",
   "description": "A catalog of agent factories.",
   "owner": { "name": "rlpotter3" },
   "plugins": [

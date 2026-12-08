@@ -29,14 +29,14 @@ From the application's repository, load the plugin straight from your copy of th
 an agent file take effect the next time you start Claude Code.
 
 ```
-claude --plugin-dir ..\agentforge\plugins\application-factory --agent application-factory:planner
+claude --plugin-dir ..\factorywright\plugins\application-factory --agent application-factory:planner
 ```
 
 ## Install it
 
 ```
-claude plugin marketplace add rlpotter3/agentforge
-claude plugin install application-factory@agentforge
+claude plugin marketplace add rlpotter3/factorywright
+claude plugin install application-factory@factorywright
 claude --agent application-factory:planner
 ```
 
